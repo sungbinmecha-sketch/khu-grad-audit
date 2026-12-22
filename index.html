@@ -561,6 +561,7 @@
     }
 
     .detail-item.done { border-left: 3px solid var(--done); background: var(--done-bg); }
+    .detail-item.taking { border-left: 3px solid var(--warn); background: #FFF8EE; }
     .detail-item.plan { border-left: 3px solid var(--plan); background: var(--plan-bg); }
 
     .detail-item-meta {
@@ -658,6 +659,7 @@
     }
 
     .badge-ok { background: var(--done-bg); color: var(--done); border: 1px solid var(--done-border); }
+    .badge-taking { background: #FFF8EE; color: var(--warn); border: 1px solid rgba(178, 94, 9, 0.3); }
     .badge-plan { background: var(--plan-bg); color: var(--plan); border: 1px solid var(--plan-border); }
     .badge-lack { background: #FFF4E5; color: #B25E09; border: 1px solid rgba(178, 94, 9, 0.22); }
 
@@ -869,6 +871,7 @@
 
     .guide-none { background: #FFFFFF; border: 1px solid var(--none-border); color: var(--text-muted); }
     .guide-done { background: var(--done-bg); border: 1px solid var(--done-border); color: var(--done); }
+    .guide-taking { background: #FFF8EE; border: 1px solid rgba(178, 94, 9, 0.32); color: var(--warn); }
     .guide-plan { background: var(--plan-bg); border: 1px solid var(--plan-border); color: var(--plan); }
     .guide-legacy { background: #FFFBF0; border: 1px dashed rgba(178, 94, 9, 0.45); color: #8A4600; }
 
@@ -1033,6 +1036,12 @@
       border-style: solid;
     }
 
+    .course-card.status-taking {
+      background: #FFF8EE;
+      border-color: rgba(178, 94, 9, 0.34);
+      border-style: solid;
+    }
+
     .course-card.status-plan {
       background: var(--plan-bg);
       border-color: var(--plan-border);
@@ -1071,6 +1080,11 @@
       font-weight: 700;
     }
 
+    .course-card.status-taking .course-name {
+      color: #8A4600;
+      font-weight: 700;
+    }
+
     .course-card.status-plan .course-name {
       color: #004E9E;
       font-weight: 700;
@@ -1095,6 +1109,157 @@
     .c-tag.shifted { background: #F7F2FF; color: #6E36B8; border: 1px solid rgba(110, 54, 184, 0.2); }
     .c-tag.core8 { background: var(--plan-bg); color: var(--plan); border: 1px solid var(--plan-border); }
     .c-tag.new26 { background: var(--done-bg); color: var(--done); border: 1px solid var(--done-border); }
+    .c-tag.term1 { background: #EDF6FF; color: #0B5CAD; border: 1px solid rgba(11, 92, 173, 0.22); }
+    .c-tag.term2 { background: #F5F0FF; color: #5E35B1; border: 1px solid rgba(94, 53, 177, 0.22); }
+    .c-tag.termboth { background: #F3F4F6; color: #4B5563; border: 1px solid rgba(75, 85, 99, 0.18); }
+    .c-tag.st-done { background: var(--done-bg); color: var(--done); border: 1px solid var(--done-border); }
+    .c-tag.st-taking { background: #FFF4E0; color: var(--warn); border: 1px solid rgba(178, 94, 9, 0.3); }
+    .c-tag.st-plan { background: var(--plan-bg); color: var(--plan); border: 1px solid var(--plan-border); }
+    .sem-phase-hint {
+      grid-column: 1 / -1;
+      font-size: 11px;
+      color: var(--plan);
+      background: var(--plan-bg);
+      border: 1px solid var(--plan-border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      line-height: 1.4;
+    }
+    .sem-overview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .sem-overview-row:hover {
+      border-color: var(--plan-border);
+      background: var(--plan-bg);
+    }
+
+    /* Retake Zone */
+    .retake-add-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .retake-add-row select {
+      min-height: 36px;
+      padding: 6px 10px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .retake-course-select {
+      flex: 1 1 220px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .retake-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .retake-kpi-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .retake-kpi-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .retake-kpi-main {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .retake-delta {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--done-bg);
+      color: var(--done);
+      border: 1px solid var(--done-border);
+    }
+
+    .retake-delta.neg {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: rgba(215, 0, 21, 0.2);
+    }
+
+    .retake-delta.zero {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .retake-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .retake-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--plan);
+      border-radius: 12px;
+      background: var(--surface-subtle);
+    }
+
+    .retake-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .retake-item-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .retake-kpi-grid { grid-template-columns: minmax(0, 1fr); }
+    }
 
     .del-x {
       opacity: 0;
@@ -1334,7 +1499,7 @@
               <div class="more-section-title">학기 및 기준 설정</div>
               <div class="sem-picker" title="현재 이수 완료(또는 재학 중)인 학기와 학기당 기준 학점을 설정합니다">
                 <div class="sem-picker-field">
-                  <span>현재 학기</span>
+                  <span>현재 기준 학기</span>
                   <select id="selCurrentSem" aria-label="현재 학기 선택">
                     <option value="1">1-1 (1학기)</option>
                     <option value="2">1-2 (2학기)</option>
@@ -1356,6 +1521,15 @@
                     <option value="15">15학점</option>
                   </select>
                 </div>
+                <div class="sem-picker-field" style="grid-column:1 / -1;">
+                  <span>현재 시점 구분 (방학·계절 포함)</span>
+                  <select id="selCurrentPhase" aria-label="현재 시점 상태 선택">
+                    <option value="in_progress">정규학기 수강중</option>
+                    <option value="after_break">학기 종료 후 방학 (여름/겨울)</option>
+                    <option value="seasonal">방학 계절학기 수강중 (여름/겨울)</option>
+                  </select>
+                </div>
+                <div class="sem-phase-hint" id="semPhaseHint">현재 시점: 3-1 수강중</div>
               </div>
 
               <div class="more-section-title">데이터 및 동기화</div>
@@ -1468,9 +1642,10 @@
       <div class="panel-header">
         <div class="panel-title">영역별 이수 학점 요약 <span style="font-size:11.5px;font-weight:500;color:var(--text-muted);">(카드를 클릭하면 수강 과목과 부족한 요건을 볼 수 있습니다)</span></div>
         <div class="legend">
-          <span class="guide-chip guide-none">미수강 (클릭→완료)</span>
-          <span class="guide-chip guide-done">수강완료 (클릭→희망)</span>
-          <span class="guide-chip guide-plan">수강희망 (클릭→미수강)</span>
+          <span class="guide-chip guide-none">미수강</span>
+          <span class="guide-chip guide-done">이전학기 · 이수완료</span>
+          <span class="guide-chip guide-taking">현재학기 · 수강중</span>
+          <span class="guide-chip guide-plan">예정학기 · 수강예정</span>
           <span class="guide-chip guide-legacy">점선 테두리 = 개편·명칭변경·폐지 과목 (졸업사정 정상 합산)</span>
           <label class="check-pill">
             <input type="checkbox" id="chkExcessToElec" checked />
@@ -1496,6 +1671,25 @@
       <div class="checklist-grid" id="checklistGrid"></div>
     </section>
 
+    <!-- Retake Zone (재수강존) -->
+    <section class="panel" id="retakeZonePanel" aria-label="재수강존 평점 시뮬레이션">
+      <div class="panel-header">
+        <div class="panel-title">재수강존 <span style="font-size:11.5px;font-weight:500;color:var(--text-muted);">(이수완료 과목 성적 대체 시뮬레이션 · 학점 중복 합산 없음)</span></div>
+        <span class="area-badge badge-plan" id="retakeSummaryBadge">0과목 선택</span>
+      </div>
+      <div class="retake-add-row" id="retakeAddRow">
+        <select id="selRetakeCourse" class="retake-course-select" aria-label="재수강할 이수완료 과목 선택"></select>
+        <select id="selRetakeTargetGrade" aria-label="재수강 예상 성적 선택"></select>
+        <select id="selRetakeSem" aria-label="재수강 예정 학기 선택"></select>
+        <button type="button" class="btn btn-primary" id="btnAddRetake">+ 재수강 추가</button>
+      </div>
+      <div class="retake-kpi-grid" id="retakeKpiGrid"></div>
+      <div class="retake-list" id="retakeList"></div>
+      <div style="margin-top:8px;font-size:11.5px;color:var(--text-muted);">
+        ※ 경희대 재수강 참고: C+ 이하 과목 재수강 대상 · 재수강 취득 최고 성적 제한(통상 A0 / 4.0)은 학번·시행세칙을 확인하세요.
+      </div>
+    </section>
+
     <!-- Filter & Category Tabs -->
     <section class="toolbar" aria-label="과목 필터 및 검색">
       <div class="cat-tabs" id="catTabs"></div>
@@ -1504,23 +1698,38 @@
         <select class="filter-select" id="statusFilter" aria-label="이수 상태 필터">
           <option value="all">상태: 전체 보기</option>
           <option value="none">미수강 과목만</option>
-          <option value="done">수강완료 과목만</option>
-          <option value="plan">수강희망 과목만</option>
+          <option value="done">이전학기 (이수완료)만</option>
+          <option value="taking">현재학기 (수강중)만</option>
+          <option value="plan">예정학기 (수강예정)만</option>
           <option value="legacy">개편·변경·폐지 과목만</option>
         </select>
+        <select class="filter-select" id="offerTermFilter" aria-label="개설 학기 필터">
+          <option value="all">개설: 전체</option>
+          <option value="1">1학기 개설</option>
+          <option value="2">2학기 개설</option>
+          <option value="both">양학기 개설</option>
+        </select>
         <select class="filter-select" id="semFilter" aria-label="이수 학기 필터">
-          <option value="all">학기: 전체</option>
+          <option value="all">이수학기: 전체</option>
           <option value="1-1">1-1 수강과목</option>
+          <option value="1-여름">1-여름 계절학기</option>
           <option value="1-2">1-2 수강과목</option>
+          <option value="1-겨울">1-겨울 계절학기</option>
           <option value="2-1">2-1 수강과목</option>
+          <option value="2-여름">2-여름 계절학기</option>
           <option value="2-2">2-2 수강과목</option>
+          <option value="2-겨울">2-겨울 계절학기</option>
           <option value="3-1">3-1 수강과목</option>
+          <option value="3-여름">3-여름 계절학기</option>
           <option value="3-2">3-2 수강과목</option>
+          <option value="3-겨울">3-겨울 계절학기</option>
           <option value="4-1">4-1 수강과목</option>
+          <option value="4-여름">4-여름 계절학기</option>
           <option value="4-2">4-2 수강과목</option>
+          <option value="4-겨울">4-겨울 계절학기</option>
           <option value="계절">계절/기타</option>
         </select>
-        <button type="button" class="btn" id="btnSemSummary" title="선택한 학기의 수강 과목만 한눈에 모아보기">학기별 모아보기</button>
+        <button type="button" class="btn" id="btnSemSummary" title="학기별 수강 과목과 성적을 한눈에 모아보기">학기별 모아보기</button>
         <label class="check-pill">
           <input type="checkbox" id="engOnlyFilter" />
           <span>영어강의(ENG)만</span>
@@ -1579,8 +1788,9 @@
           <div class="form-field">
             <label for="fStatus">초기 상태</label>
             <select id="fStatus">
-              <option value="done">수강완료</option>
-              <option value="plan">수강희망(예정)</option>
+              <option value="done">이전학기 (이수완료)</option>
+              <option value="taking">현재학기 (수강중)</option>
+              <option value="plan">예정학기 (수강예정)</option>
               <option value="none">미수강</option>
             </select>
           </div>
@@ -1757,7 +1967,25 @@
         { value: "NP", label: "NP", point: null, pass: false, gpa: false }
       ];
 
-      const SEM_OPTIONS = ["-", "1-1", "1-2", "2-1", "2-2", "3-1", "3-2", "4-1", "4-2", "계절"];
+      const SEM_OPTIONS = [
+        "-", "1-1", "1-여름", "1-2", "1-겨울",
+        "2-1", "2-여름", "2-2", "2-겨울",
+        "3-1", "3-여름", "3-2", "3-겨울",
+        "4-1", "4-여름", "4-2", "4-겨울", "계절"
+      ];
+
+      const SEM_INDEX_LABELS = ["", "1-1", "1-2", "2-1", "2-2", "3-1", "3-2", "4-1", "4-2", "초과학기"];
+
+      function getCurrentPhaseText(curSem, phase) {
+        const idx = Number(curSem) || 5;
+        const semLabel = SEM_INDEX_LABELS[idx] || "초과학기";
+        if (idx >= 9) return phase === "after_break" ? "초과학기 종료 후 방학" : (phase === "seasonal" ? "초과학기 계절학기 수강중" : "초과학기 수강중");
+        const isFirstTerm = idx % 2 === 1;
+        const season = isFirstTerm ? "여름" : "겨울";
+        if (phase === "after_break") return `${semLabel} 종료 후 ${season}방학`;
+        if (phase === "seasonal") return `${semLabel} 종료 후 ${season}계절 수강중`;
+        return `${semLabel} 수강중`;
+      }
 
       const GRADE_MAP = Object.fromEntries(GRADES.map(g => [g.value, g]));
 
@@ -1821,6 +2049,7 @@
             status: "none",
             grade,
             sem: meta.sem || "-",
+            offerTerm: meta.offerTerm || "",
             isEng: false,
             isSw,
             changeType: meta.changeType || "",
@@ -1830,18 +2059,18 @@
         };
 
         // 1. 필수교과
-        add("c_hum1", "req_ge", "인간의 가치 탐색", 3, "core", "A0", false, { sem: "1-1" });
+        add("c_hum1", "req_ge", "인간의 가치 탐색", 3, "core", "A0", false, { sem: "1-1", offerTerm: "both" });
         add("c_hum2", "req_ge", "세계와 시민 (구 우리가 사는 세계)", 3, "core", "A0", false, {
-          sem: "1-2", changeType: "renamed", changeBadge: "명칭통합 (구 우리가사는세계)"
+          sem: "1-2", offerTerm: "both", changeType: "renamed", changeBadge: "명칭통합 (구 우리가사는세계)"
         });
-        add("c_hum3", "req_ge", "빅뱅에서 문명까지", 3, "core", "A0", false, { sem: "1-2" });
+        add("c_hum3", "req_ge", "빅뱅에서 문명까지", 3, "core", "A0", false, { sem: "1-2", offerTerm: "both" });
         add("c_wrt1", "req_ge", "성찰과 표현 (구 글쓰기1)", 3, "core", "A0", false, {
-          sem: "1-1", changeType: "renamed", changeBadge: "개편 (구 글쓰기1)"
+          sem: "1-1", offerTerm: "both", changeType: "renamed", changeBadge: "개편 (구 글쓰기1)"
         });
         add("c_wrt2", "req_ge", "주제연구 (구 글쓰기2)", 3, "core", "A0", false, {
-          sem: "2-1", changeType: "renamed", changeBadge: "개편 (구 글쓰기2)"
+          sem: "2-1", offerTerm: "both", changeType: "renamed", changeBadge: "개편 (구 글쓰기2)"
         });
-        add("c_eng",  "req_ge", "대학영어", 2, "core", "A0", false, { sem: "1-1" });
+        add("c_eng",  "req_ge", "대학영어", 2, "core", "A0", false, { sem: "1-1", offerTerm: "both" });
 
         // 배분이수 1영역: 생명·우주·인간
         const dist1Names = [
@@ -1961,7 +2190,7 @@
 
         // 2. 자유이수 교양
         add("f_sem", "free_ge", "전공탐색 및 기업가정신세미나 (구 전공탐색세미나)", 1, "free_sw", "P", false, {
-          sem: "1-1", changeType: "renamed", changeBadge: "명칭변경 (1학년 필수)"
+          sem: "1-1", offerTerm: "1", changeType: "renamed", changeBadge: "명칭변경 (1학년 필수)"
         });
         const freeSwNames = [
           "소프트웨어적 사유", "사이버스페이스 문화", "네트워크 기술로 인한 사회변화",
@@ -2018,107 +2247,111 @@
         freeGen1Names.forEach((n, i) => add(`fg1_${i}`, "free_ge", n, 1, "free_art"));
 
         // 3. 전공기초
-        add("mb_calc", "major_basic", "미분적분학", 3, "", "A0", false, { sem: "1-1" });
-        add("mb_phy1", "major_basic", "물리학 1", 3, "", "A0", false, { sem: "1-1" });
+        add("mb_calc", "major_basic", "미분적분학", 3, "", "A0", false, { sem: "1-1", offerTerm: "both" });
+        add("mb_phy1", "major_basic", "물리학 1", 3, "", "A0", false, { sem: "1-1", offerTerm: "both" });
         add("mb_phy2", "major_basic", "물리학 2", 3, "", "A0", false, {
-          sem: "1-2", changeType: "shifted", changeBadge: "22필수 / 26개편 조정"
+          sem: "1-2", offerTerm: "both", changeType: "shifted", changeBadge: "22필수 / 26개편 조정"
         });
-        add("mb_chem", "major_basic", "일반화학", 3, "", "A0", false, { sem: "1-1" });
-        add("mb_em1",  "major_basic", "공학수학 1", 3, "", "A0", false, { sem: "1-2" });
-        add("mb_em2",  "major_basic", "공학수학 2", 3, "", "A0", false, { sem: "2-1" });
+        add("mb_chem", "major_basic", "일반화학", 3, "", "A0", false, { sem: "1-1", offerTerm: "both" });
+        add("mb_em1",  "major_basic", "공학수학 1", 3, "", "A0", false, { sem: "1-2", offerTerm: "both" });
+        add("mb_em2",  "major_basic", "공학수학 2", 3, "", "A0", false, { sem: "2-1", offerTerm: "both" });
         add("mb_prog", "major_basic", "프로그래밍입문 (구 공학프로그래밍입문)", 3, "", "A0", true, {
-          sem: "2-1", changeType: "renamed", changeBadge: "명칭변경·SW인정 (구 공프입)"
+          sem: "2-1", offerTerm: "both", changeType: "renamed", changeBadge: "명칭변경·SW인정 (구 공프입)"
         });
 
         // 4. 전공필수
         add("mr_fed",    "major_req", "디자인사고 (구 기초공학설계)", 3, "", "A0", false, {
-          sem: "1-2", changeType: "renamed", changeBadge: "명칭·구분개편 (구 기초공학설계)"
+          sem: "1-2", offerTerm: "both", changeType: "renamed", changeBadge: "명칭·구분개편 (구 기초공학설계)"
         });
         add("mr_cad",    "major_req", "그래픽및공학설계", 3, "", "A0", false, {
-          sem: "2-1", changeType: "shifted", changeBadge: "22전필 → 26전선 전환"
+          sem: "2-1", offerTerm: "both", changeType: "shifted", changeBadge: "22전필 → 26전선 전환"
         });
         add("mr_thermo", "major_req", "열역학", 3, "", "A0", false, {
-          sem: "2-1", changeBadge: "4대역학 핵심"
+          sem: "2-1", offerTerm: "both", changeBadge: "4대역학 핵심"
         });
         add("mr_fluid",  "major_req", "유체역학", 3, "", "A0", false, {
-          sem: "2-2", changeBadge: "4대역학 핵심"
+          sem: "2-2", offerTerm: "both", changeBadge: "4대역학 핵심"
         });
         add("mr_solid",  "major_req", "재료역학 (고체역학)", 3, "", "A0", false, {
-          sem: "2-1", changeBadge: "4대역학 핵심"
+          sem: "2-1", offerTerm: "both", changeBadge: "4대역학 핵심"
         });
         add("mr_dyn",    "major_req", "동역학", 3, "", "A0", false, {
-          sem: "2-2", changeBadge: "4대역학 핵심"
+          sem: "2-2", offerTerm: "both", changeBadge: "4대역학 핵심"
         });
         add("mr_adv_exp", "major_req", "첨단기계공학실험", 2, "", "A0", false, {
-          sem: "3-2", changeType: "new26", changeBadge: "실험 필수 · 22/26 구분 확인"
+          sem: "3-2", offerTerm: "2", changeType: "shifted", changeBadge: "실험 필수 · 22/26 구분 확인"
         });
         add("mr_sem",    "major_req", "기계공학윤강 (세미나)", 1, "", "A0", false, {
-          sem: "3-1", changeType: "closed", changeBadge: "22전필(1학점) · 26개편 제외"
+          sem: "3-1", offerTerm: "1", changeType: "closed", changeBadge: "22전필(1학점) · 26개편 제외"
         });
         add("mr_thesis", "major_req", "졸업논문(기계공학)", 0, "", "P", false, {
-          sem: "4-2", changeBadge: "0학점 P/NP 필수"
+          sem: "4-2", offerTerm: "both", changeBadge: "0학점 P/NP 필수"
         });
 
         // 5. 전공선택
+        add("me_prog_app", "major_elec", "프로그래밍응용", 3, "", "A0", true, {
+          sem: "2-2", offerTerm: "2", changeBadge: "SW인정 · 선수: 프로그래밍입문"
+        });
         const meList = [
-          { n: "정역학", cr: 3, sem: "1-2", changeType: "closed", changeBadge: "폐지 (기이수 전공선택 인정)" },
-          { n: "공학수학 3", cr: 3, sem: "2-2", core8: true },
-          { n: "응용열역학", cr: 3, sem: "2-2", core8: true },
-          { n: "응용재료역학", cr: 3, sem: "2-2", core8: true },
-          { n: "기구메카니즘", cr: 3, sem: "2-2" },
-          { n: "전기전자회로", cr: 3, sem: "2-2" },
-          { n: "계측공학", cr: 3, sem: "2-2" },
-          { n: "수치해석", cr: 3, sem: "3-1", sw: true },
-          { n: "실험통계학 (AI·로봇데이터통계)", cr: 3, sem: "3-1", changeType: "renamed", changeBadge: "개편·세분화 (지능로봇 연계)" },
-          { n: "프로젝트및세미나", cr: 2, sem: "3-2", changeBadge: "졸업논문 필수요건(2학점)" },
-          { n: "기계요소설계", cr: 3, sem: "3-1", core8: true },
-          { n: "기계공학실험", cr: 2, sem: "3-1", changeBadge: "졸업논문 필수요건(2학점)" },
-          { n: "기계공작법 (첨단제조공정)", cr: 3, sem: "3-1", core8: true },
-          { n: "열전달", cr: 3, sem: "3-1", core8: true },
-          { n: "냉동및공기조화", cr: 3, sem: "3-2" },
-          { n: "열에너지시스템", cr: 3, sem: "3-2" },
-          { n: "내연기관 (모빌리티추진시스템)", cr: 3, sem: "3-2", changeType: "renamed", changeBadge: "개편 (구 내연기관)" },
-          { n: "응용유체역학", cr: 3, sem: "3-1", core8: true },
-          { n: "전산열유체공학 (CFD)", cr: 3, sem: "3-2" },
-          { n: "재료과학", cr: 3, sem: "3-1" },
-          { n: "구조재료시스템", cr: 3, sem: "3-2" },
-          { n: "유한요소법 (FEM)", cr: 3, sem: "3-2" },
-          { n: "나노재료와응용", cr: 3, sem: "3-2" },
-          { n: "기계설계학", cr: 3, sem: "3-2" },
-          { n: "지능형생산공학 (CAM)", cr: 3, sem: "3-2" },
-          { n: "생체공학", cr: 3, sem: "3-2" },
-          { n: "기계진동", cr: 3, sem: "3-1", core8: true },
-          { n: "시스템동역학", cr: 3, sem: "3-1" },
-          { n: "자동제어", cr: 3, sem: "3-2" },
-          { n: "메카트로닉스", cr: 3, sem: "3-1" },
-          { n: "기계공학종합설계 1 (캡스톤)", cr: 2, sem: "4-1", changeBadge: "졸업논문 필수요건(2학점)" },
-          { n: "기계공학종합설계 2 (캡스톤)", cr: 3, sem: "4-2" },
-          { n: "전산역학 (CAE)", cr: 3, sem: "4-1" },
-          { n: "연소와환경", cr: 3, sem: "4-1" },
-          { n: "유체유동시스템", cr: 3, sem: "4-1" },
-          { n: "로봇공학", cr: 3, sem: "3-2" },
-          { n: "로봇융합공학설계", cr: 3, sem: "4-1", changeType: "new26", changeBadge: "25·26 지능로봇 신설" },
-          { n: "기계인공지능 / 로봇AI", cr: 3, sem: "3-2", changeType: "new26", changeBadge: "25·26 지능로봇 신설" },
-          { n: "항공우주공학개론 / 비행역학", cr: 3, sem: "3-1", changeType: "new26", changeBadge: "25·26 항공모빌리티 신설" },
-          { n: "자율주행모빌리티제어", cr: 3, sem: "4-1", changeType: "new26", changeBadge: "25·26 항공모빌리티 신설" },
-          { n: "연구연수활동 1", cr: 1, sem: "3-2" },
-          { n: "연구연수활동 2", cr: 1, sem: "4-1" },
-          { n: "독립심화학습 1", cr: 3, sem: "3-2", gr: "P" },
-          { n: "독립심화학습 2", cr: 3, sem: "4-1", gr: "P" },
-          { n: "CAD/CAM (타전공인정)", cr: 3, sem: "-" },
-          { n: "기술경영 (타전공인정)", cr: 3, sem: "-" },
-          { n: "전자기학 I (타전공인정)", cr: 3, sem: "-" },
-          { n: "회로이론 (타전공인정)", cr: 3, sem: "-" },
-          { n: "논리회로 (타전공인정)", cr: 3, sem: "-" },
-          { n: "신호와시스템 (타전공인정)", cr: 3, sem: "-" },
-          { n: "핵공학개론 I (타전공인정)", cr: 3, sem: "-" },
-          { n: "원자로이론 I (타전공인정)", cr: 3, sem: "-" },
-          { n: "방사선계측이론 (타전공인정)", cr: 3, sem: "-" },
-          { n: "반응공학 (타전공인정)", cr: 3, sem: "-" },
-          { n: "재료양자물리 (타전공인정)", cr: 3, sem: "-" }
+          { n: "정역학", cr: 3, sem: "1-2", offerTerm: "", changeType: "closed", changeBadge: "폐지 (기이수 전공선택 인정)" },
+          { n: "공학수학 3", cr: 3, sem: "2-2", offerTerm: "2", core8: true },
+          { n: "응용열역학", cr: 3, sem: "2-2", offerTerm: "2", core8: true },
+          { n: "응용재료역학", cr: 3, sem: "2-2", offerTerm: "2", core8: true },
+          { n: "기구메카니즘", cr: 3, sem: "2-2", offerTerm: "2" },
+          { n: "전기전자회로", cr: 3, sem: "2-2", offerTerm: "2" },
+          { n: "계측공학", cr: 3, sem: "2-2", offerTerm: "2" },
+          { n: "수치해석", cr: 3, sem: "3-1", offerTerm: "1", sw: true },
+          { n: "실험통계학 (AI·로봇데이터통계)", cr: 3, sem: "3-1", offerTerm: "1", changeType: "renamed", changeBadge: "개편·세분화 (지능로봇 연계)" },
+          { n: "프로젝트및세미나", cr: 2, sem: "3-2", offerTerm: "2", changeBadge: "졸업논문 필수요건(2학점)" },
+          { n: "기계요소설계", cr: 3, sem: "3-1", offerTerm: "1", core8: true },
+          { n: "기계공학실험", cr: 2, sem: "3-1", offerTerm: "1", changeBadge: "졸업논문 필수요건(2학점)" },
+          { n: "기계공작법 (첨단제조공정)", cr: 3, sem: "3-1", offerTerm: "1", core8: true },
+          { n: "열전달", cr: 3, sem: "3-1", offerTerm: "1", core8: true },
+          { n: "냉동및공기조화", cr: 3, sem: "3-2", offerTerm: "2" },
+          { n: "열에너지시스템", cr: 3, sem: "3-2", offerTerm: "2" },
+          { n: "내연기관 (모빌리티추진시스템)", cr: 3, sem: "3-2", offerTerm: "2", changeType: "renamed", changeBadge: "개편 (구 내연기관)" },
+          { n: "응용유체역학", cr: 3, sem: "3-1", offerTerm: "1", core8: true },
+          { n: "전산열유체공학 (CFD)", cr: 3, sem: "3-2", offerTerm: "2" },
+          { n: "재료과학", cr: 3, sem: "3-1", offerTerm: "1" },
+          { n: "구조재료시스템", cr: 3, sem: "3-2", offerTerm: "2" },
+          { n: "유한요소법 (FEM)", cr: 3, sem: "3-2", offerTerm: "2" },
+          { n: "나노재료와응용", cr: 3, sem: "3-2", offerTerm: "2" },
+          { n: "기계설계학", cr: 3, sem: "3-2", offerTerm: "2" },
+          { n: "지능형생산공학 (CAM)", cr: 3, sem: "3-2", offerTerm: "2" },
+          { n: "생체공학", cr: 3, sem: "3-2", offerTerm: "2" },
+          { n: "기계진동", cr: 3, sem: "3-1", offerTerm: "1", core8: true },
+          { n: "시스템동역학", cr: 3, sem: "3-1", offerTerm: "1" },
+          { n: "자동제어", cr: 3, sem: "3-2", offerTerm: "2" },
+          { n: "메카트로닉스", cr: 3, sem: "3-1", offerTerm: "1" },
+          { n: "기계공학종합설계 1 (캡스톤)", cr: 2, sem: "4-1", offerTerm: "1", changeBadge: "졸업논문 필수요건(2학점)" },
+          { n: "기계공학종합설계 2 (캡스톤)", cr: 3, sem: "4-2", offerTerm: "2" },
+          { n: "전산역학 (CAE)", cr: 3, sem: "4-1", offerTerm: "1" },
+          { n: "연소와환경", cr: 3, sem: "4-1", offerTerm: "1" },
+          { n: "유체유동시스템", cr: 3, sem: "4-1", offerTerm: "1" },
+          { n: "로봇공학", cr: 3, sem: "3-2", offerTerm: "2" },
+          { n: "로봇융합공학설계", cr: 3, sem: "4-1", offerTerm: "1", changeType: "new26", changeBadge: "25·26 지능로봇 신설" },
+          { n: "기계인공지능 / 로봇AI", cr: 3, sem: "3-2", offerTerm: "2", changeType: "new26", changeBadge: "25·26 지능로봇 신설" },
+          { n: "항공우주공학개론 / 비행역학", cr: 3, sem: "3-1", offerTerm: "1", changeType: "new26", changeBadge: "25·26 항공모빌리티 신설" },
+          { n: "자율주행모빌리티제어", cr: 3, sem: "4-1", offerTerm: "1", changeType: "new26", changeBadge: "25·26 항공모빌리티 신설" },
+          { n: "연구연수활동 1", cr: 1, sem: "3-2", offerTerm: "2" },
+          { n: "연구연수활동 2", cr: 1, sem: "4-1", offerTerm: "1" },
+          { n: "독립심화학습 1", cr: 3, sem: "3-2", offerTerm: "2", gr: "P" },
+          { n: "독립심화학습 2", cr: 3, sem: "4-1", offerTerm: "1", gr: "P" },
+          { n: "CAD/CAM (타전공인정)", cr: 3, sem: "-", offerTerm: "" },
+          { n: "기술경영 (타전공인정)", cr: 3, sem: "-", offerTerm: "" },
+          { n: "전자기학 I (타전공인정)", cr: 3, sem: "-", offerTerm: "" },
+          { n: "회로이론 (타전공인정)", cr: 3, sem: "-", offerTerm: "" },
+          { n: "논리회로 (타전공인정)", cr: 3, sem: "-", offerTerm: "" },
+          { n: "신호와시스템 (타전공인정)", cr: 3, sem: "-", offerTerm: "" },
+          { n: "핵공학개론 I (타전공인정)", cr: 3, sem: "-", offerTerm: "" },
+          { n: "원자로이론 I (타전공인정)", cr: 3, sem: "-", offerTerm: "" },
+          { n: "방사선계측이론 (타전공인정)", cr: 3, sem: "-", offerTerm: "" },
+          { n: "반응공학 (타전공인정)", cr: 3, sem: "-", offerTerm: "" },
+          { n: "재료양자물리 (타전공인정)", cr: 3, sem: "-", offerTerm: "" }
         ];
         meList.forEach((item, i) => add(`me_${i}`, "major_elec", item.n, item.cr, "", item.gr || "A0", !!item.sw, {
           sem: item.sem,
+          offerTerm: item.offerTerm || "",
           changeType: item.changeType || "",
           changeBadge: item.changeBadge || "",
           core8: !!item.core8
@@ -2174,15 +2407,18 @@
         return {
           curriculum: "2022",
           currentSem: 5,
+          currentPhase: "in_progress",
           maxPerSem: 18,
           excessToElec: true,
           bigBangSub: false,
           activeCat: "all",
           searchQuery: "",
           statusFilter: "all",
+          offerTermFilter: "all",
           semFilter: "all",
           engOnly: false,
           courses: JSON.parse(JSON.stringify(INITIAL_COURSES)),
+          retakes: [],
           special: {
             gradCertOption: "toeic",
             gradCertDone: false,
@@ -2226,6 +2462,7 @@
             ...base,
             ...parsed,
             courses: mergedCourses,
+            retakes: Array.isArray(parsed.retakes) ? parsed.retakes : [],
             special: { ...base.special, ...(parsed.special || {}) }
           };
         } catch (e) {
@@ -2312,7 +2549,7 @@
             const g = GRADE_MAP[c.grade] || GRADE_MAP["A0"];
             const cr = Number(c.credits) || 0;
             if (c.status === "done" && g.pass) { done += cr; doneCnt += 1; }
-            if (c.status === "plan" && g.pass) { plan += cr; planCnt += 1; }
+            if ((c.status === "plan" || c.status === "taking") && g.pass) { plan += cr; planCnt += 1; }
           });
           return { done, plan, both: done + plan, doneCnt, bothCnt: doneCnt + planCnt };
         };
@@ -2350,7 +2587,7 @@
               distDoneCnt += 1;
               distAreasDone.add(c.sub);
               distAreasBoth.add(c.sub);
-            } else if (c.status === "plan") {
+            } else if (c.status === "plan" || c.status === "taking") {
               distBothCr += cr;
               distBothCnt += 1;
               distAreasBoth.add(c.sub);
@@ -2390,7 +2627,7 @@
           let pts = 0, crSum = 0;
           state.courses.forEach(c => {
             if (majorOnly && !["major_basic", "major_req", "major_elec"].includes(c.cat)) return;
-            const isTarget = c.status === "done" || (includePlan && c.status === "plan");
+            const isTarget = c.status === "done" || (includePlan && (c.status === "plan" || c.status === "taking"));
             if (!isTarget) return;
             const g = GRADE_MAP[c.grade];
             if (!g || !g.gpa) return;
@@ -2421,11 +2658,11 @@
           const isMajor = ["major_basic", "major_req", "major_elec"].includes(c.cat);
           if (isMajor && c.isEng && g.pass) {
             if (c.status === "done") engDoneCount += 1;
-            if (c.status === "done" || c.status === "plan") engBothCount += 1;
+            if (c.status === "done" || c.status === "taking" || c.status === "plan") engBothCount += 1;
           }
           if (c.isSw && g.pass) {
             if (c.status === "done") swDoneCr += cr;
-            if (c.status === "done" || c.status === "plan") swBothCr += cr;
+            if (c.status === "done" || c.status === "taking" || c.status === "plan") swBothCr += cr;
           }
         });
 
@@ -2479,6 +2716,7 @@
         renderDashboard(m);
         renderAreas(m);
         renderChecklist(m);
+        renderRetakeZone(m);
         renderCatTabs();
         renderCourseSections(m);
       }
@@ -2488,10 +2726,20 @@
         document.getElementById("btnCurr2026").classList.toggle("active", state.curriculum === "2026");
         document.getElementById("selCurrentSem").value = String(state.currentSem || 5);
         document.getElementById("selMaxPerSem").value = String(state.maxPerSem || 18);
+        const phaseEl = document.getElementById("selCurrentPhase");
+        if (phaseEl) phaseEl.value = state.currentPhase || "in_progress";
+        const phaseHintEl = document.getElementById("semPhaseHint");
+        if (phaseHintEl) {
+          const curSem = Number(state.currentSem) || 5;
+          const remain = curSem <= 8 ? Math.max(0, 8 - curSem) : 1;
+          phaseHintEl.textContent = `현재 시점: ${getCurrentPhaseText(curSem, state.currentPhase)} · 잔여 ${remain}학기`;
+        }
         document.getElementById("chkExcessToElec").checked = !!state.excessToElec;
         document.getElementById("chkBigBangSub").checked = !!state.bigBangSub;
         document.getElementById("searchInput").value = state.searchQuery;
         document.getElementById("statusFilter").value = state.statusFilter;
+        const offerEl = document.getElementById("offerTermFilter");
+        if (offerEl) offerEl.value = state.offerTermFilter || "all";
         document.getElementById("semFilter").value = state.semFilter || "all";
         document.getElementById("engOnlyFilter").checked = !!state.engOnly;
       }
@@ -2520,7 +2768,8 @@
 
         const si = m.semInfo;
         const semBadge = document.getElementById("kpiSemLabel");
-        semBadge.textContent = si.curSem <= 8 ? `잔여 ${si.remainSemesters}학기 (8학기 기준)` : "초과학기";
+        const phaseTxt = getCurrentPhaseText(si.curSem, state.currentPhase);
+        semBadge.textContent = si.curSem <= 8 ? `${phaseTxt} · 잔여 ${si.remainSemesters}학기` : phaseTxt;
         document.getElementById("kpiAvgPerSem").textContent = si.remainSemesters > 0 ? si.avgNeededPerSem.toFixed(1) : si.neededCreditsDone;
         document.getElementById("kpiMaxAvailCr").textContent = si.maxAvailableCredits;
         const surEl = document.getElementById("kpiSurplusCr");
@@ -2806,6 +3055,154 @@
         }).join("");
       }
 
+      const RETAKE_GRADES = GRADES.filter(g => g.gpa && g.value !== "F");
+
+      function computeRetakeSimulation(m) {
+        const doneMap = new Map(state.courses.filter(c => c.status === "done").map(c => [c.id, c]));
+        const activeRetakes = (state.retakes || []).filter(r => doneMap.has(r.courseId));
+        const retakeMap = new Map(activeRetakes.map(r => [r.courseId, r]));
+
+        const calcSim = (majorOnly) => {
+          let pts = 0, crSum = 0;
+          state.courses.forEach(c => {
+            if (c.status !== "done") return;
+            if (majorOnly && !["major_basic", "major_req", "major_elec"].includes(c.cat)) return;
+            const rk = retakeMap.get(c.id);
+            const effGrade = rk ? rk.targetGrade : c.grade;
+            const g = GRADE_MAP[effGrade];
+            if (!g || !g.gpa) return;
+            const cr = Number(c.credits) || 0;
+            if (cr <= 0) return;
+            pts += cr * g.point;
+            crSum += cr;
+          });
+          const gpa = crSum > 0 ? pts / crSum : 0;
+          return { gpa, gpa45: crSum > 0 ? convertGpa43To45(gpa) : 0, credits: crSum };
+        };
+
+        const simAll = calcSim(false);
+        const simMajor = calcSim(true);
+        return {
+          activeRetakes,
+          simAll,
+          simMajor,
+          deltaAll43: simAll.gpa - m.allGpaDone.gpa,
+          deltaAll45: simAll.gpa45 - m.allGpaDone.gpa45,
+          deltaMajor43: simMajor.gpa - m.majorGpaDone.gpa,
+          deltaMajor45: simMajor.gpa45 - m.majorGpaDone.gpa45
+        };
+      }
+
+      function renderRetakeZone(m) {
+        const courseSel = document.getElementById("selRetakeCourse");
+        const gradeSel = document.getElementById("selRetakeTargetGrade");
+        const semSel = document.getElementById("selRetakeSem");
+        const addBtn = document.getElementById("btnAddRetake");
+        const kpiEl = document.getElementById("retakeKpiGrid");
+        const listEl = document.getElementById("retakeList");
+        const badgeEl = document.getElementById("retakeSummaryBadge");
+        if (!courseSel || !kpiEl || !listEl) return;
+
+        const doneCourses = state.courses.filter(c => c.status === "done");
+        const sim = computeRetakeSimulation(m);
+        const selectedIds = new Set(sim.activeRetakes.map(r => r.courseId));
+        const available = doneCourses.filter(c => !selectedIds.has(c.id));
+
+        badgeEl.textContent = `${sim.activeRetakes.length}과목 선택`;
+
+        if (gradeSel && !gradeSel.options.length) {
+          gradeSel.innerHTML = RETAKE_GRADES.map(g =>
+            `<option value="${g.value}" ${g.value === "A0" ? "selected" : ""}>예상 ${g.label}</option>`
+          ).join("");
+        }
+        if (semSel && !semSel.options.length) {
+          semSel.innerHTML = SEM_OPTIONS.map(s =>
+            `<option value="${s}">${s === "-" ? "예정 학기" : s}</option>`
+          ).join("");
+        }
+
+        if (doneCourses.length === 0) {
+          courseSel.innerHTML = `<option value="">이수완료 과목 없음</option>`;
+          courseSel.disabled = true;
+          if (addBtn) addBtn.disabled = true;
+        } else if (available.length === 0) {
+          courseSel.innerHTML = `<option value="">모든 이수완료 과목이 추가됨</option>`;
+          courseSel.disabled = true;
+          if (addBtn) addBtn.disabled = true;
+        } else {
+          courseSel.disabled = false;
+          if (addBtn) addBtn.disabled = false;
+          courseSel.innerHTML = available.map(c =>
+            `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (기존 ${escapeHtml(c.grade)} · ${c.credits}학점)</option>`
+          ).join("");
+        }
+
+        const fmtDelta = (d) => {
+          const cls = d > 0.0005 ? "" : (d < -0.0005 ? "neg" : "zero");
+          const sign = d >= 0 ? "+" : "";
+          return `<span class="retake-delta ${cls}">${sign}${d.toFixed(2)}</span>`;
+        };
+
+        kpiEl.innerHTML = `
+          <div class="retake-kpi-box">
+            <div class="retake-kpi-title">전체 평점 (재수강 반영 · 4.30 만점)</div>
+            <div class="retake-kpi-main">
+              <span>${m.allGpaDone.gpa.toFixed(2)} → <strong class="text-plan">${sim.simAll.gpa.toFixed(2)}</strong></span>
+              ${fmtDelta(sim.deltaAll43)}
+            </div>
+            <div style="font-size:11.5px;color:var(--text-muted);">4.5 환산: ${m.allGpaDone.gpa45.toFixed(2)} → <strong>${sim.simAll.gpa45.toFixed(2)}</strong> (${sim.deltaAll45 >= 0 ? "+" : ""}${sim.deltaAll45.toFixed(2)})</div>
+          </div>
+          <div class="retake-kpi-box">
+            <div class="retake-kpi-title">전공 평점 (재수강 반영 · 4.30 만점)</div>
+            <div class="retake-kpi-main">
+              <span>${m.majorGpaDone.gpa.toFixed(2)} → <strong class="text-plan">${sim.simMajor.gpa.toFixed(2)}</strong></span>
+              ${fmtDelta(sim.deltaMajor43)}
+            </div>
+            <div style="font-size:11.5px;color:var(--text-muted);">4.5 환산: ${m.majorGpaDone.gpa45.toFixed(2)} → <strong>${sim.simMajor.gpa45.toFixed(2)}</strong> (${sim.deltaMajor45 >= 0 ? "+" : ""}${sim.deltaMajor45.toFixed(2)})</div>
+          </div>
+        `;
+
+        if (doneCourses.length === 0) {
+          listEl.innerHTML = `<div class="empty-state" style="padding:16px;">이수완료(이전학기)로 등록된 과목이 없습니다. 아래 과목 카드를 클릭해 이수완료 과목을 먼저 등록하면 재수강 시뮬레이션을 할 수 있습니다.</div>`;
+          return;
+        }
+        if (sim.activeRetakes.length === 0) {
+          listEl.innerHTML = `<div class="empty-state" style="padding:14px;">위 드롭다운에서 이수완료 과목을 선택하고 <strong>+ 재수강 추가</strong>를 눌러 평점 상승폭을 시뮬레이션해 보세요.</div>`;
+          return;
+        }
+
+        const courseMap = new Map(state.courses.map(c => [c.id, c]));
+        listEl.innerHTML = sim.activeRetakes.map(r => {
+          const c = courseMap.get(r.courseId);
+          if (!c) return "";
+          const catLabel = CATEGORIES.find(x => x.id === c.cat)?.label.split(" ")[0] || "";
+          const gOpts = RETAKE_GRADES.map(g =>
+            `<option value="${g.value}" ${r.targetGrade === g.value ? "selected" : ""}>${g.label}</option>`
+          ).join("");
+          const sOpts = SEM_OPTIONS.map(s =>
+            `<option value="${s}" ${(r.sem || "-") === s ? "selected" : ""}>${s === "-" ? "예정 학기" : s}</option>`
+          ).join("");
+          return `
+            <div class="retake-item" data-retake-id="${escapeHtml(c.id)}">
+              <div class="retake-item-info">
+                <div style="font-weight:700;color:var(--text);font-size:13.5px;">${escapeHtml(c.name)}</div>
+                <div class="detail-item-meta">
+                  <span>${escapeHtml(catLabel)}</span>
+                  <span>· ${c.credits}학점</span>
+                  <span>· 기존 성적 <strong>${escapeHtml(c.grade)}</strong></span>
+                </div>
+              </div>
+              <div class="retake-item-controls">
+                <span style="font-size:12px;color:var(--text-muted);font-weight:600;">${escapeHtml(c.grade)} →</span>
+                <select class="mini-select" style="flex:0 0 auto;min-width:70px;" data-retake-action="grade" aria-label="${escapeHtml(c.name)} 재수강 예상 성적">${gOpts}</select>
+                <select class="mini-sem" style="flex:0 0 auto;min-width:74px;" data-retake-action="sem" aria-label="${escapeHtml(c.name)} 재수강 예정 학기">${sOpts}</select>
+                <button type="button" class="btn btn-sm btn-danger" data-retake-action="remove" title="재수강 목록에서 제거">✕</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
       function renderCatTabs() {
         const countBy = (id) => id === "all"
           ? state.courses.length
@@ -2899,6 +3296,11 @@
             } else if (state.statusFilter !== "all" && c.status !== state.statusFilter) {
               return false;
             }
+            if (state.offerTermFilter && state.offerTermFilter !== "all") {
+              if (state.offerTermFilter === "1" && c.offerTerm !== "1" && c.offerTerm !== "both") return false;
+              if (state.offerTermFilter === "2" && c.offerTerm !== "2" && c.offerTerm !== "both") return false;
+              if (state.offerTermFilter === "both" && c.offerTerm !== "both") return false;
+            }
             if (state.semFilter && state.semFilter !== "all") {
               if (c.status === "none" || c.sem !== state.semFilter) return false;
             }
@@ -2974,11 +3376,19 @@
       }
 
       function renderCourseCard(c) {
-        const isActive = c.status === "done" || c.status === "plan";
+        const isActive = c.status === "done" || c.status === "taking" || c.status === "plan";
         const isMajor = ["major_basic", "major_req", "major_elec"].includes(c.cat);
         const isLegacy = c.changeType === "closed" || c.changeType === "renamed" || c.changeType === "shifted";
 
         const badges = [];
+        if (c.status === "done") badges.push(`<span class="c-tag st-done">이전학기 · 이수완료</span>`);
+        else if (c.status === "taking") badges.push(`<span class="c-tag st-taking">현재학기 · 수강중</span>`);
+        else if (c.status === "plan") badges.push(`<span class="c-tag st-plan">예정학기 · 수강예정</span>`);
+
+        if (c.offerTerm === "1") badges.push(`<span class="c-tag term1">1학기 개설</span>`);
+        else if (c.offerTerm === "2") badges.push(`<span class="c-tag term2">2학기 개설</span>`);
+        else if (c.offerTerm === "both") badges.push(`<span class="c-tag termboth">양학기</span>`);
+
         if (c.changeBadge) {
           const cls = c.changeType || "renamed";
           badges.push(`<span class="c-tag ${escapeHtml(cls)}">${escapeHtml(c.changeBadge)}</span>`);
@@ -3011,7 +3421,7 @@
         }
 
         return `
-          <article class="course-card status-${c.status} ${isLegacy ? "is-legacy" : ""}" data-course-id="${escapeHtml(c.id)}" title="클릭하여 상태 전환 (미수강 → 수강완료 → 수강희망)">
+          <article class="course-card status-${c.status} ${isLegacy ? "is-legacy" : ""}" data-course-id="${escapeHtml(c.id)}" title="클릭하여 상태 전환 (미수강 → 이전학기 완료 → 현재학기 수강중 → 예정학기)">
             <div class="course-top">
               <div class="course-title-group">
                 <span class="course-name">${escapeHtml(c.name)}</span>
@@ -3050,6 +3460,15 @@
         saveState();
         renderAll();
       });
+
+      const selPhaseEl = document.getElementById("selCurrentPhase");
+      if (selPhaseEl) {
+        selPhaseEl.addEventListener("change", (e) => {
+          state.currentPhase = e.target.value || "in_progress";
+          saveState();
+          renderAll();
+        });
+      }
 
       document.getElementById("selMaxPerSem").addEventListener("change", (e) => {
         state.maxPerSem = Number(e.target.value) || 18;
@@ -3094,6 +3513,15 @@
         renderCourseSections(computeMetrics());
       });
 
+      const offerFilterEl = document.getElementById("offerTermFilter");
+      if (offerFilterEl) {
+        offerFilterEl.addEventListener("change", (e) => {
+          state.offerTermFilter = e.target.value;
+          saveState();
+          renderCourseSections(computeMetrics());
+        });
+      }
+
       document.getElementById("semFilter").addEventListener("change", (e) => {
         state.semFilter = e.target.value;
         saveState();
@@ -3131,6 +3559,48 @@
         }
       });
 
+      const btnAddRetakeEl = document.getElementById("btnAddRetake");
+      if (btnAddRetakeEl) {
+        btnAddRetakeEl.addEventListener("click", () => {
+          const courseId = document.getElementById("selRetakeCourse")?.value;
+          if (!courseId) return;
+          const targetGrade = document.getElementById("selRetakeTargetGrade")?.value || "A0";
+          const sem = document.getElementById("selRetakeSem")?.value || "-";
+          state.retakes = state.retakes || [];
+          if (!state.retakes.some(r => r.courseId === courseId)) {
+            state.retakes.push({ courseId, targetGrade, sem });
+            saveState();
+            renderAll();
+            showToast("재수강존에 과목을 추가했습니다.");
+          }
+        });
+      }
+
+      const retakeListEl = document.getElementById("retakeList");
+      if (retakeListEl) {
+        retakeListEl.addEventListener("change", (e) => {
+          const item = e.target.closest("[data-retake-id]");
+          if (!item) return;
+          const rk = (state.retakes || []).find(r => r.courseId === item.dataset.retakeId);
+          if (!rk) return;
+          const action = e.target.dataset.retakeAction;
+          if (action === "grade") rk.targetGrade = e.target.value;
+          else if (action === "sem") rk.sem = e.target.value;
+          saveState();
+          renderAll();
+        });
+        retakeListEl.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-retake-action='remove']");
+          if (!btn) return;
+          const item = btn.closest("[data-retake-id]");
+          if (!item) return;
+          state.retakes = (state.retakes || []).filter(r => r.courseId !== item.dataset.retakeId);
+          saveState();
+          renderAll();
+          showToast("재수강존에서 제거했습니다.");
+        });
+      }
+
       const sectionsEl = document.getElementById("courseSections");
       sectionsEl.addEventListener("click", (e) => {
         const addBtn = e.target.closest("[data-add-cat]");
@@ -3167,7 +3637,7 @@
 
         if (e.target.closest("[data-stop-click]")) return;
 
-        const order = ["none", "done", "plan"];
+        const order = ["none", "done", "taking", "plan"];
         course.status = order[(order.indexOf(course.status) + 1) % order.length];
         saveState();
         renderAll();
@@ -3307,15 +3777,16 @@
       // Area Detail & Semester Summary Modals
       function renderCourseDetailItems(items) {
         if (!items.length) {
-          return `<div class="empty-state" style="padding:18px;">해당 조건에 등록된(수강완료/수강희망) 과목이 없습니다.</div>`;
+          return `<div class="empty-state" style="padding:18px;">해당 조건에 등록된(이수완료/수강중/수강예정) 과목이 없습니다.</div>`;
         }
+        const statusRank = { done: 0, taking: 1, plan: 2 };
         const sorted = [...items].sort((a, b) => {
-          if (a.status !== b.status) return a.status === "done" ? -1 : 1;
+          if (a.status !== b.status) return (statusRank[a.status] ?? 9) - (statusRank[b.status] ?? 9);
           return (a.sem || "").localeCompare(b.sem || "");
         });
         return sorted.map(c => {
-          const stLabel = c.status === "done" ? "수강완료" : "수강희망";
-          const stCls = c.status === "done" ? "badge-ok" : "badge-plan";
+          const stLabel = c.status === "done" ? "이전학기 · 이수완료" : (c.status === "taking" ? "현재학기 · 수강중" : "예정학기 · 수강예정");
+          const stCls = c.status === "done" ? "badge-ok" : (c.status === "taking" ? "badge-taking" : "badge-plan");
           const subTitle = c.sub && SUBGROUP_INFO[c.sub] ? SUBGROUP_INFO[c.sub].title.split(":")[0].split("(")[0].trim() : (CATEGORIES.find(x => x.id === c.cat)?.label || "");
           return `
             <div class="detail-item ${c.status}">
@@ -3449,14 +3920,15 @@
       })();
 
       // Semester Summary Modal
-      let activeModalSem = "1-1";
-      const SEM_LIST = ["1-1", "1-2", "2-1", "2-2", "3-1", "3-2", "4-1", "4-2", "계절"];
-      function renderSemModal(sem) {
-        activeModalSem = sem;
-        document.getElementById("semModalPills").innerHTML = SEM_LIST.map(s =>
-          `<button type="button" class="sem-pill ${s === sem ? "active" : ""}" data-sem="${s}">${s}</button>`
-        ).join("");
-        const items = state.courses.filter(c => c.status !== "none" && c.sem === sem);
+      let activeModalSem = "all";
+      const SEM_LIST = [
+        "1-1", "1-여름", "1-2", "1-겨울",
+        "2-1", "2-여름", "2-2", "2-겨울",
+        "3-1", "3-여름", "3-2", "3-겨울",
+        "4-1", "4-여름", "4-2", "4-겨울", "계절"
+      ];
+
+      function calcSemStats(items) {
         let crSum = 0, pts = 0, gpaCr = 0;
         items.forEach(c => {
           const g = GRADE_MAP[c.grade] || GRADE_MAP["A0"];
@@ -3467,23 +3939,90 @@
         const g43 = gpaCr > 0 ? pts / gpaCr : 0;
         const g45 = gpaCr > 0 ? convertGpa43To45(g43) : 0;
         const pct = gpaCr > 0 ? convertGpa43ToPct(g43) : 0;
+        return { crSum, g43, g45, pct, count: items.length };
+      }
 
+      function renderSemModal(sem) {
+        activeModalSem = sem;
+        const countBySem = {};
+        state.courses.forEach(c => {
+          if (c.status !== "none" && c.sem && c.sem !== "-") {
+            countBySem[c.sem] = (countBySem[c.sem] || 0) + 1;
+          }
+        });
+        const visibleSems = SEM_LIST.filter(s => s !== "계절" || countBySem["계절"] > 0);
+        document.getElementById("semModalPills").innerHTML =
+          `<button type="button" class="sem-pill ${sem === "all" ? "active" : ""}" data-sem="all">전체 요약</button>` +
+          visibleSems.map(s => {
+            const cnt = countBySem[s] || 0;
+            return `<button type="button" class="sem-pill ${s === sem ? "active" : ""}" data-sem="${s}">${s}${cnt > 0 ? ` (${cnt})` : ""}</button>`;
+          }).join("");
+
+        const applyBtn = document.getElementById("btnApplySemFilter");
+        if (applyBtn) applyBtn.style.display = sem === "all" ? "none" : "";
+
+        if (sem === "all") {
+          const allActive = state.courses.filter(c => c.status !== "none");
+          const totalSt = calcSemStats(allActive);
+          document.getElementById("semModalKpi").innerHTML = `
+            <div class="sem-kpi-mini">전체 등록 과목 / 학점<strong>${totalSt.count}과목 · ${totalSt.crSum}학점</strong></div>
+            <div class="sem-kpi-mini">전체 평점 (4.3 만점)<strong>${totalSt.g43.toFixed(2)} / 4.30</strong></div>
+            <div class="sem-kpi-mini">4.5 환산 · 백분율<strong>${totalSt.g45.toFixed(2)} (${totalSt.pct.toFixed(1)}점)</strong></div>
+          `;
+          const rows = visibleSems
+            .map(s => {
+              const items = state.courses.filter(c => c.status !== "none" && c.sem === s);
+              if (!items.length) return "";
+              const st = calcSemStats(items);
+              const doneCnt = items.filter(x => x.status === "done").length;
+              const takingCnt = items.filter(x => x.status === "taking").length;
+              const planCnt = items.filter(x => x.status === "plan").length;
+              const statusSummary = [
+                doneCnt ? `완료 ${doneCnt}` : "",
+                takingCnt ? `수강중 ${takingCnt}` : "",
+                planCnt ? `예정 ${planCnt}` : ""
+              ].filter(Boolean).join(" · ");
+              return `
+                <div class="sem-overview-row" data-jump-sem="${s}" role="button" tabindex="0">
+                  <div>
+                    <div style="font-weight:700;color:var(--khu-navy);font-size:13.5px;">${escapeHtml(s)} 학기</div>
+                    <div class="detail-item-meta">${st.count}과목 · ${st.crSum}학점 · ${escapeHtml(statusSummary)}</div>
+                  </div>
+                  <div style="text-align:right;font-variant-numeric:tabular-nums;">
+                    <div style="font-weight:700;color:var(--khu-navy);font-size:13px;">${st.g43.toFixed(2)} <span style="font-weight:500;color:var(--text-muted);">/ 4.3</span></div>
+                    <div style="font-size:11.5px;color:var(--text-muted);">4.5 환산 ${st.g45.toFixed(2)}</div>
+                  </div>
+                </div>
+              `;
+            })
+            .filter(Boolean)
+            .join("");
+          document.getElementById("semModalCourseList").innerHTML = rows || `<div class="empty-state" style="padding:18px;">등록된 학기별 수강 과목이 없습니다. 과목 카드를 클릭해 이수 학기를 지정해 보세요.</div>`;
+          return;
+        }
+
+        const items = state.courses.filter(c => c.status !== "none" && c.sem === sem);
+        const st = calcSemStats(items);
         document.getElementById("semModalKpi").innerHTML = `
-          <div class="sem-kpi-mini">수강 과목 / 학점<strong>${items.length}과목 · ${crSum}학점</strong></div>
-          <div class="sem-kpi-mini">학기 평점 (4.3 만점)<strong>${g43.toFixed(2)} / 4.30</strong></div>
-          <div class="sem-kpi-mini">4.5 환산 · 백분율<strong>${g45.toFixed(2)} (${pct.toFixed(1)}점)</strong></div>
+          <div class="sem-kpi-mini">${escapeHtml(sem)} 과목 / 학점<strong>${st.count}과목 · ${st.crSum}학점</strong></div>
+          <div class="sem-kpi-mini">학기 평점 (4.3 만점)<strong>${st.g43.toFixed(2)} / 4.30</strong></div>
+          <div class="sem-kpi-mini">4.5 환산 · 백분율<strong>${st.g45.toFixed(2)} (${st.pct.toFixed(1)}점)</strong></div>
         `;
         document.getElementById("semModalCourseList").innerHTML = renderCourseDetailItems(items);
       }
 
       document.getElementById("btnSemSummary").addEventListener("click", () => {
-        const cur = (state.semFilter && state.semFilter !== "all") ? state.semFilter : "1-1";
+        const cur = (state.semFilter && state.semFilter !== "all") ? state.semFilter : "all";
         renderSemModal(cur);
         document.getElementById("semModalBackdrop").classList.add("open");
       });
       document.getElementById("semModalPills").addEventListener("click", (e) => {
         const pill = e.target.closest(".sem-pill[data-sem]");
         if (pill) renderSemModal(pill.dataset.sem);
+      });
+      document.getElementById("semModalCourseList").addEventListener("click", (e) => {
+        const row = e.target.closest("[data-jump-sem]");
+        if (row) renderSemModal(row.dataset.jumpSem);
       });
       document.getElementById("btnApplySemFilter").addEventListener("click", () => {
         state.semFilter = activeModalSem;
